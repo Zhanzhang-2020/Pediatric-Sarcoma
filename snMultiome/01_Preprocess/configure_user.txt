@@ -1,0 +1,106 @@
+######################################################################
+## Global settings
+######################################################################
+OUTPUT_PREFIX = control
+isSingleEnd = FALSE
+
+## Annotation files (bundled in Scripts/reference_data/)
+## Replace <SCRIPT_DIR> with the absolute path to your Scripts/ folder
+BLACKLIST = <SCRIPT_DIR>/reference_data/hg38_blacklist.bed
+PROMOTERS = <SCRIPT_DIR>/reference_data/hg38_promoter.bed
+ENHANCERS = <SCRIPT_DIR>/reference_data/hg38_enhancer.bed
+TSS = <SCRIPT_DIR>/reference_data/hg38_tss.bed
+CHROM_SIZE_FILE = <SCRIPT_DIR>/reference_data/chrom_hg38.sizes
+
+GENOME_NAME = hg38
+plotEPS = TRUE
+
+#####################################
+## Adapter trimming
+#####################################
+TRIM_METHOD = trim_galore
+## User must provide path to Nextera adapter FASTA (e.g., NexteraPE-PE.fa from Trimmomatic)
+ADAPTER_SEQ = /path/to/NexteraPE-PE.fa
+
+#########################################################
+## Mapping
+#########################################################
+MAPPING_METHOD = bwa
+BWA_OPTS = -t 16
+## User must provide path to BWA-indexed hg38 genome FASTA (3.0GB, too large for repo)
+BWA_INDEX = /path/to/hg38_genome.fa
+
+BOWTIE_OPTS = --quiet -p 16
+BOWTIE_INDEX = bowtie-1.2.2/indexes/GRCh38/GRCh38_no_alt
+
+BOWTIE2_OPTS = --end-to-end -p 16
+BOWTIE2_INDEX = bowtie2.2.9/indexes/GRCh38/GRCh38
+
+MAPQ = 30
+CELL_MAP_QC = TRUE
+
+#################################################################################
+## Peak calling
+#################################################################################
+PEAK_CALLER = MACS2
+MACS2_OPTS = -q 0.01 -g hs --nomodel --extsize 200 --shift -100
+BIN_RESL = 5000
+
+########################################################
+## Cell calling
+########################################################
+CELL_CALLER = FILTER
+EmptyDrop_FDR = 0.001
+FILTER_BC_CUTOFF = --min_uniq_frags 1000 --max_uniq_frags 50000 --min_frac_peak fracpeak --min_frac_tss 0.0 --min_frac_promoter 0 --min_frac_enhancer 0.0 --max_frac_mito 0.1
+
+##############################################################################
+## Clustering and dimension reduction
+##############################################################################
+norm_by = tf-idf
+Top_Variable_Features = 10000
+REDUCTION = pca
+nREDUCTION = 30
+CLUSTERING_METHOD = seurat
+K_CLUSTERS = NULL
+prepCello = FALSE
+rmDoublets = TRUE
+exptDoubletRate = ratiodoublet
+
+#######################################################################################
+## Differential accessibility analysis
+#######################################################################################
+RUN_DA = TRUE
+group1 = 0:1
+group2 = 2
+test_use = wilcox
+
+#######################################################################################
+## GO analysis
+#######################################################################################
+RUN_GO = FALSE
+GO_TYPE = BP
+
+#######################################
+## Split bam by cluster
+#######################################
+SPLIT_BAM2CLUSTER = TRUE
+
+##################################################################
+## TF footprinting analysis
+##################################################################
+DO_FOOTPRINT = FALSE
+group1_fp = 0
+group2_fp = 1
+pvalue_fp = 0.05
+
+############################################################################
+## Cicero cis-interaction
+###########################################################################
+RUN_Cicero = FALSE
+Cicero_Plot_Region = chr5:140610000-140640000
+
+############################################################################
+## Integration module
+############################################################################
+Integrate_By = VFACS
+prepCello4Integration = FALSE
